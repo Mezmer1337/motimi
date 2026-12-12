@@ -234,6 +234,28 @@ summary {
 .bar-actions {
   gap: 14px;
 }
+.instagram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  color: #b53251;
+  font-weight: 700;
+}
+.bar-actions .instagram {
+  width: 44px;
+  border-radius: 50%;
+  color: var(--ink);
+}
+.bar-actions .instagram:hover {
+  background: var(--accent-soft);
+  color: #b53251;
+}
+footer .instagram:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .cart-btn {
   background: #fbe6e9;
   padding: 11px 18px;
@@ -1011,6 +1033,10 @@ select:focus {
   }
 }
 @media (max-width: 760px) {
+  footer p {
+    order: 1;
+    width: 100%;
+  }
   :root {
     --header: 68px;
   }
@@ -1187,6 +1213,11 @@ select:focus {
     font-size: 1.4rem;
   }
 }
+@media (min-width: 761px) and (max-width: 830px) {
+  .bar .saved-btn span {
+    display: none;
+  }
+}
 @media (max-width: 480px) {
   .bar .logo {
     font-size: 1.85rem;
@@ -1204,7 +1235,7 @@ select:focus {
     width: 36px;
   }
   .bar-actions {
-    gap: 12px;
+    gap: 4px;
   }
   .hero-copy p {
     font-size: 1rem;
@@ -1237,6 +1268,16 @@ select:focus {
   }
 }
 @media (max-width: 375px) {
+  .bar {
+    gap: 4px;
+  }
+  .bar .logo {
+    font-size: 1.65rem;
+  }
+  .bar .logo img {
+    width: 34px;
+    height: 30px;
+  }
   .acc b {
     font-size: 0.8rem;
   }
