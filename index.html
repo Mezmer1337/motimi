@@ -12,7 +12,7 @@
     <link rel="icon" href="img/mark.svg" />
     <link rel="preload" href="fonts/nunito-700.woff" as="font" type="font/woff" crossorigin />
     <link rel="preload" href="img/hero.webp" as="image" />
-    <link rel="stylesheet" href="styles.css?v=2" />
+    <link rel="stylesheet" href="styles.css?v=3" />
   </head>
   <body id="top">
     <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -133,7 +133,10 @@
           <div class="stage-loading" id="stageLoading" role="status">Готовим фото…</div>
         </div>
         <div class="controls">
-          <div class="details"><h3 id="productName"></h3></div>
+          <div class="details">
+            <h3 id="productName"></h3>
+            <span id="basePrice"></span>
+          </div>
           <p class="muted" id="productDesc"></p>
           <div class="group">
             <h3>Цвет пряжи <span class="picked" id="yarnPicked"></span></h3>
@@ -146,6 +149,7 @@
             <div id="accessoryColors"></div>
           </div>
           <div class="summary save-panel">
+            <div class="total"><span>Итого</span><b id="totalPrice" aria-live="polite"></b></div>
             <button class="btn primary wide" id="downloadPhoto" disabled>
               <svg class="ico"><use href="#download" /></svg>Скачать фото
             </button>
@@ -158,6 +162,7 @@
       <section class="how" id="gallery" aria-labelledby="galleryTitle">
         <div class="wrap">
           <h2 class="title" id="galleryTitle">Коллекция брелоков</h2>
+          <p class="gallery-caption">Любой цвет за <strong id="galleryPrice"></strong></p>
           <div id="variants"></div>
         </div>
       </section>
@@ -229,6 +234,6 @@
       <div id="savedItems" class="cart-items"></div>
     </dialog>
     <div class="toast" id="toast" role="status"></div>
-    <script src="app.js"></script>
+    <script src="app.js?v=3"></script>
   </body>
 </html>

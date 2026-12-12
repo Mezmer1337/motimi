@@ -1330,6 +1330,17 @@ select:focus {
   }
 }
 
+#gallery .title {
+  margin-bottom: 10px;
+}
+.gallery-caption {
+  text-align: center;
+  margin-bottom: 30px;
+  color: var(--muted);
+}
+.gallery-caption strong {
+  color: var(--ink);
+}
 #variants {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1426,6 +1437,16 @@ select:focus {
 }
 .summary.save-panel {
   gap: 12px;
+}
+@media (max-width: 420px) {
+  .summary.save-panel {
+    flex-wrap: wrap;
+  }
+  .save-panel .total {
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+  }
 }
 .save-panel .btn {
   flex: 1;

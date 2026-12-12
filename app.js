@@ -5,13 +5,15 @@
     products: [
       {
         id: "kotik",
-        name: "Вязаный котик",
+        name: "Большой котик",
+        price: 3500,
         description: "Пушистый котик из плюшевой пряжи, ~10 см",
         accessories: true,
       },
       {
         id: "keychain",
-        name: "Брелок «Котик»",
+        name: "Маленький брелок",
+        price: 1500,
         description: "Вязаный котик на кольце с короткой цепочкой, ~5 см",
         accessories: false,
       },
@@ -20,6 +22,7 @@
       {
         id: "hat",
         name: "Новогодняя шапочка",
+        price: 1500,
         defaultColor: "hat-red",
         extraColors: [
           {
@@ -32,12 +35,14 @@
       {
         id: "bow",
         name: "Бантик",
+        price: 1500,
         defaultColor: "dolce-pink",
         extraColors: [],
       },
       {
         id: "flower",
         name: "Цветочек",
+        price: 1500,
         defaultColor: "dolce-gray",
         extraColors: [],
       },
@@ -234,6 +239,12 @@
   const product = () => state.catalog.products.find((p) => p.id === state.productId);
   const color = (id) => state.catalog.colors.find((c) => c.id === id);
   const accessory = (id) => state.catalog.accessories.find((a) => a.id === id);
+  const priceFormat = new Intl.NumberFormat("ru-RU");
+  const money = (price) => priceFormat.format(price) + " ₸";
+  function itemPrice(item) {
+    const model = state.catalog.products.find((p) => p.id === item.productId);
+    return item.accessories.reduce((sum, a) => sum + accessory(a.id).price, model.price);
+  }
   // Цвета аксессуара: собственные (например, красный только для шапочки) + общая палитра
   const accColors = (accId) => [...(accessory(accId)?.extraColors || []), ...state.catalog.colors];
   const accColor = (accId, id) => accColors(accId).find((c) => c.id === id);
@@ -291,6 +302,8 @@
     const p = product(),
       c = color(state.colorId);
     $("productName").textContent = p.name;
+    $("basePrice").textContent = money(p.price);
+    $("totalPrice").textContent = money(itemPrice(currentItem()));
     $("productDesc").textContent = p.description.replace(/,\s*~\d+\s*см$/, "");
     $("toySize").textContent = p.id === "kotik" ? "≈ 10 см" : "≈ 5 см";
     $("preview").closest(".stage").dataset.model = p.id;
@@ -330,7 +343,8 @@
         (none
           ? '<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M6 18 18 6"/></svg>'
           : `<canvas width="110" height="100"></canvas>`) +
-        `<b>${none ? "Нет" : esc(a.name.replace(/^Новогодняя шапочка$/, "Шапочка"))}</b>`;
+        `<b>${none ? "Нет" : esc(a.name.replace(/^Новогодняя шапочка$/, "Шапочка"))}</b>` +
+        `<small>${none ? money(0) : "+" + money(a.price)}</small>`;
       if (!none) {
         const clr = accColor(a.id, state.accessories.get(a.id) || a.defaultColor) || accColors(a.id)[0];
         getAccessory(a.id)
@@ -511,6 +525,7 @@
     a.click();
   }
   function renderGallery() {
+    $("galleryPrice").textContent = money(state.catalog.products.find((p) => p.id === "keychain").price);
     for (const c of state.catalog.colors) {
       const b = document.createElement("button");
       b.className = "variant";
@@ -558,7 +573,7 @@
         const label = state.catalog.products.find((p) => p.id === i.productId).name;
         row.innerHTML =
           '<img alt=""><div class="ci-body"><b>' +
-          esc(label) +
+          esc(label) + " · " + money(itemPrice(i)) +
           "</b><small>" +
           describe(i) +
           '</small><button class="text-btn">В конструктор</button></div><button class="round remove" aria-label="Убрать из избранного">' +
