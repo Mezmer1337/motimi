@@ -12,10 +12,15 @@
     <link rel="icon" href="img/mark.svg" />
     <link rel="preload" href="fonts/nunito-700.woff" as="font" type="font/woff" crossorigin />
     <link rel="preload" href="img/hero.webp" as="image" />
-    <link rel="stylesheet" href="styles.css?v=3" />
+    <link rel="stylesheet" href="styles.css?v=4" />
   </head>
   <body id="top">
     <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="bag" viewBox="0 0 24 24">
+        <path
+          d="M6 6.5h12c1.3 0 1.8.6 2 2L21 19q0 2-2.2 2H5.2Q3 21 3 19L4 8.5q.2-2 2-2ZM8.5 9V6a3.5 3.5 0 1 1 7 0v3"
+        />
+      </symbol>
       <symbol id="instagram" viewBox="0 0 24 24">
         <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
         <circle cx="12" cy="12" r="4.5" />
@@ -72,9 +77,24 @@
           >
             <svg class="ico" aria-hidden="true"><use href="#instagram" /></svg>
           </a>
-          <button class="cart-btn saved-btn" id="savedBtn" aria-haspopup="dialog" aria-label="Избранное">
+          <button
+            title="Избранное"
+            class="cart-btn saved-btn"
+            id="savedBtn"
+            aria-haspopup="dialog"
+            aria-label="Избранное"
+          >
             <svg class="ico"><use href="#heart" /></svg><span>Избранное</span><b id="savedCount">0</b>
           </button>
+          <a
+            class="cart-btn shop-cart"
+            id="shopCart"
+            href="https://motimi.beksultan-wo-3825.chatgpt.site/#cart"
+            aria-label="Корзина"
+            title="Корзина"
+          >
+            <svg class="ico" aria-hidden="true"><use href="#bag" /></svg><span>Корзина</span>
+          </a>
           <button class="round burger" aria-controls="nav" aria-expanded="false" id="menu" aria-label="Меню">
             <svg class="ico" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
           </button>
@@ -150,9 +170,13 @@
           </div>
           <div class="summary save-panel">
             <div class="total"><span>Итого</span><b id="totalPrice" aria-live="polite"></b></div>
-            <button class="btn primary wide" id="downloadPhoto" disabled>
-              <svg class="ico"><use href="#download" /></svg>Скачать фото
-            </button>
+            <a
+              class="btn primary wide"
+              id="buy"
+              href="https://motimi.beksultan-wo-3825.chatgpt.site/#constructor"
+            >
+              <svg class="ico" aria-hidden="true"><use href="#bag" /></svg>Купить
+            </a>
             <button class="round" id="like" aria-label="Добавить в избранное" aria-pressed="false">
               <svg class="ico"><use href="#heart" /></svg>
             </button>
@@ -193,8 +217,9 @@
           <details>
             <summary>Как сохранить своего котика?</summary>
             <p>
-              Нажмите «Скачать фото», чтобы сохранить картинку в формате JPG. Сердечко добавит модель в
-              избранное в этом браузере. Из него можно вернуться в конструктор и поменять детали.
+              Откройте фото крупным планом и нажмите на значок скачивания в левом верхнем углу. Картинка
+              сохранится в формате JPG. Сердечко добавит модель в избранное в этом браузере. Из него можно
+              вернуться в конструктор и поменять детали.
             </p>
           </details>
         </div>
@@ -219,6 +244,9 @@
       </div>
     </footer>
     <dialog class="lightbox" id="lightbox" aria-label="Фото крупным планом">
+      <button class="round" id="downloadPhoto" title="Скачать фото" aria-label="Скачать фото" disabled>
+        <svg class="ico" aria-hidden="true"><use href="#download" /></svg>
+      </button>
       <img id="zoomImage" alt="Собранная игрушка" />
       <button class="round" aria-label="Закрыть фото">
         <svg class="ico"><use href="#x" /></svg>
@@ -234,6 +262,6 @@
       <div id="savedItems" class="cart-items"></div>
     </dialog>
     <div class="toast" id="toast" role="status"></div>
-    <script src="app.js?v=3"></script>
+    <script src="app.js?v=4"></script>
   </body>
 </html>

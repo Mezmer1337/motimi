@@ -302,6 +302,15 @@
     const p = product(),
       c = color(state.colorId);
     $("productName").textContent = p.name;
+    // В магазин переходит только описание выбранной модели.
+    const choice = new URLSearchParams({ model: p.id, color: c.id });
+    const [extra] = currentItem().accessories;
+    if (extra) {
+      choice.set("extra", extra.id);
+      choice.set("shade", extra.colorId);
+    }
+    $("buy").hash = "buy&" + choice;
+    $("shopCart").hash = "cart&" + choice;
     $("basePrice").textContent = money(p.price);
     $("totalPrice").textContent = money(itemPrice(currentItem()));
     $("productDesc").textContent = p.description.replace(/,\s*~\d+\s*см$/, "");
@@ -557,14 +566,14 @@
       }
     } catch {}
     function render() {
-      $("savedCount").textContent = favorites.size;
+      $("savedCount").textContent = favorites.size || "";
       $("savedBtn").setAttribute("aria-label", "Избранное, моделей " + favorites.size);
       $("savedItems").replaceChildren();
       if (!favorites.size) {
         $("savedItems").innerHTML =
           '<div class="empty">' +
           icon("heart") +
-          '<b>Здесь будут ваши котики</b><p>Нажмите на сердечко рядом с кнопкой «Скачать фото».</p><a class="btn primary" href="#constructor">В конструктор</a></div>';
+          '<b>Здесь будут ваши котики</b><p>Нажмите на сердечко в конструкторе.</p><a class="btn primary" href="#constructor">В конструктор</a></div>';
         $("savedItems").querySelector("a").onclick = () => $("drawer").close();
       }
       for (const [id, i] of favorites) {
@@ -573,7 +582,9 @@
         const label = state.catalog.products.find((p) => p.id === i.productId).name;
         row.innerHTML =
           '<img alt=""><div class="ci-body"><b>' +
-          esc(label) + " · " + money(itemPrice(i)) +
+          esc(label) +
+          " · " +
+          money(itemPrice(i)) +
           "</b><small>" +
           describe(i) +
           '</small><button class="text-btn">В конструктор</button></div><button class="round remove" aria-label="Убрать из избранного">' +
@@ -625,7 +636,10 @@
       if (e.target === $("drawer") && e.clientX < $("drawer").getBoundingClientRect().left)
         $("drawer").close();
     };
-    $("downloadPhoto").onclick = downloadImage;
+    $("downloadPhoto").onclick = (event) => {
+      event.stopPropagation();
+      downloadImage();
+    };
     document.addEventListener("modelchange", updateLike);
     render();
   }
